@@ -4,6 +4,8 @@ name: Build Windows
 # release (creata se manca).
 # Avvio manuale → la cartella come artifact del run, senza toccare le release
 # (GitHub comprime già da sé gli artifact: caricare lo zip darebbe uno zip nello zip).
+# Build riuscita su tag → il branch stable avanza al tag: chi installa con uv da
+# git+…@stable riceve con `uv tool upgrade` solo le release, non ogni commit su master.
 on:
   push:
     tags: ["v*"]
@@ -82,3 +84,14 @@ jobs:
           # dist/ = cartella suiteAV/ (come nello zip della release) + installer
           name: suiteAV-windows-x64
           path: dist/
+
+  stable:
+    needs: windows
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Senza --force: se stable non è un antenato del tag (tag vecchio o storia
+      # riscritta) il push fallisce invece di far tornare indietro gli utenti.
+      - name: Avanza stable al tag
+        run: git push origin "$GITHUB_SHA:refs/heads/stable"

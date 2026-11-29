@@ -91,7 +91,7 @@ Then close the window and open a new one.
 Paste this command:
 
 ```
-uv tool install git+https://github.com/alexis-82/suiteAV
+uv tool install git+https://github.com/alexis-82/suiteAV@stable
 ```
 
 You don't need to install Python yourself: uv takes care of it.
@@ -101,6 +101,8 @@ You don't need to install Python yourself: uv takes care of it.
 ```
 uv tool upgrade suiteav
 ```
+
+If you installed suiteAV with the old command (without `@stable`), run the install command above once more, adding `--reinstall` after `install`: from then on, updates bring only finished versions.
 
 **On Linux**, to find suiteAV in the applications menu (it opens in a terminal window), paste:
 
@@ -141,7 +143,7 @@ The language follows your system (Italian or English). To change the folder or t
 ## 🛟 Troubleshooting
 
 - **"ffmpeg is missing"**: install ffmpeg (step 1 of the installation), then try again. The **Dependencies** screen shows the right command for your system.
-- **"JS runtime missing"**: YouTube downloads may fail or offer fewer qualities. Reinstall suiteAV with `uv tool install --reinstall git+https://github.com/alexis-82/suiteAV`.
+- **"JS runtime missing"**: YouTube downloads may fail or offer fewer qualities. Reinstall suiteAV with `uv tool install --reinstall git+https://github.com/alexis-82/suiteAV@stable`.
 - **A file was not converted**: the summary at the end lists the files with errors and why. Files that are not audio are simply ignored.
 - **No notification on macOS**: on macOS notifications may not appear; downloads and conversions work anyway.
 
@@ -230,7 +232,7 @@ Poi chiudi la finestra e aprine una nuova.
 Incolla questo comando:
 
 ```
-uv tool install git+https://github.com/alexis-82/suiteAV
+uv tool install git+https://github.com/alexis-82/suiteAV@stable
 ```
 
 Non devi installare Python: ci pensa uv.
@@ -240,6 +242,8 @@ Non devi installare Python: ci pensa uv.
 ```
 uv tool upgrade suiteav
 ```
+
+Se hai installato suiteAV con il vecchio comando (senza `@stable`), esegui ancora una volta il comando di installazione qui sopra, aggiungendo `--reinstall` dopo `install`: da quel momento gli aggiornamenti portano solo le versioni finite.
 
 **Su Linux**, per trovare suiteAV nel menu delle applicazioni (si apre in una finestra del terminale), incolla:
 
@@ -280,7 +284,7 @@ La lingua segue quella del sistema (italiano o inglese). Per cambiare la cartell
 ## 🛟 Problemi comuni
 
 - **"ffmpeg mancante"**: installa ffmpeg (passo 1 dell'installazione) e riprova. La schermata **Dipendenze** mostra il comando giusto per il tuo sistema.
-- **"Runtime JS mancante"**: i download da YouTube possono fallire o avere meno qualità. Reinstalla suiteAV con `uv tool install --reinstall git+https://github.com/alexis-82/suiteAV`.
+- **"Runtime JS mancante"**: i download da YouTube possono fallire o avere meno qualità. Reinstalla suiteAV con `uv tool install --reinstall git+https://github.com/alexis-82/suiteAV@stable`.
 - **Un file non è stato convertito**: il riepilogo finale elenca i file con errori e il motivo. I file che non sono audio vengono semplicemente ignorati.
 - **Nessuna notifica su macOS**: su macOS le notifiche possono non comparire; download e conversioni funzionano comunque.
 

@@ -47,7 +47,7 @@ def _priority(path: Path) -> int:
 
 
 def plan(source: Path, converted_dir: Path) -> Plan:
-    """Cartella X/ → Converted/X/<relativo>.mp3; file singolo → Converted/<stem>.mp3."""
+    """Cartella X/ → Converted/<relativo>.mp3 (senza X); file singolo → Converted/<stem>.mp3."""
     source = source.expanduser().resolve()
     result = Plan()
 
@@ -62,7 +62,7 @@ def plan(source: Path, converted_dir: Path) -> Plan:
             # "._nome.flac": metadati AppleDouble lasciati da macOS su FAT/exFAT, non audio
             if path.suffix.lower() in AUDIO_EXTS and not path.name.startswith("._"):
                 rel = path.relative_to(source).with_suffix(".mp3")
-                candidates.append((path, converted_dir / source.name / rel))
+                candidates.append((path, converted_dir / rel))
             else:
                 result.ignored.append(path)
     else:

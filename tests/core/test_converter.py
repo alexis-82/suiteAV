@@ -48,8 +48,8 @@ def test_plan_nested_folder_no_collision(tmp_path):
     txt = _touch(root / "note.txt")
     p = conv.plan(root, tmp_path / "Converted")
     assert {(j.src, j.dst) for j in p.jobs} == {
-        (a, tmp_path / "Converted" / "Disco" / "CD1" / "01.mp3"),
-        (b, tmp_path / "Converted" / "Disco" / "CD2" / "01.mp3"),
+        (a, tmp_path / "Converted" / "CD1" / "01.mp3"),
+        (b, tmp_path / "Converted" / "CD2" / "01.mp3"),
     }
     assert p.ignored == [txt]
 
@@ -84,7 +84,7 @@ def test_plan_case_insensitive_destinations(tmp_path):
 def test_plan_existing_mp3_skipped(tmp_path):
     root = tmp_path / "X"
     src = _touch(root / "a.wav")
-    _touch(tmp_path / "Converted" / "X" / "a.mp3")
+    _touch(tmp_path / "Converted" / "a.mp3")
     p = conv.plan(root, tmp_path / "Converted")
     assert p.jobs == [] and p.skipped == [(src, "already converted")]
 
@@ -219,7 +219,7 @@ def test_batch_corrupt_file_does_not_stop_others(tmp_path):
     assert [p.name for p, _ in res.failed] == ["b.flac"]
     assert [p.name for p in res.ignored] == ["readme.txt"]
     assert {e.kind for e in events} >= {"start", "progress", "done", "failed"}
-    assert (out / "X" / "sub" / "c.mp3").exists()
+    assert (out / "sub" / "c.mp3").exists()
 
     # Secondo lancio: i convertiti risultano saltati, il corrotto riprova e fallisce
     res2 = conv.run_batch(conv.plan(root, out), lambda e: None)
@@ -240,7 +240,7 @@ def test_batch_interrupt_propagates_and_cleans(tmp_path, monkeypatch):
 
     with pytest.raises(KeyboardInterrupt):
         conv.run_batch(p, on_event)
-    out_dir = tmp_path / "Converted" / "X"
+    out_dir = tmp_path / "Converted"
     assert not list(out_dir.glob("*.part")) and not list(out_dir.glob("*.mp3"))
 
 

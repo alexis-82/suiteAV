@@ -278,7 +278,7 @@ def test_conversion_end_to_end_with_rerun(tui, tmp_path):
     assert re.search(r"Converted\s+2", out)
     assert re.search(r"Errors\s+1", out) and "rotto.ogg" in out
     assert "note.txt" in out and "Traceback" not in out
-    converted = t.downloads / "Converted" / "Album"
+    converted = t.downloads / "Converted"
     assert (converted / "CD1" / "01.mp3").is_file() and (converted / "CD2" / "01.mp3").is_file()
 
     # Seconda esecuzione: i due convertiti risultano saltati

@@ -62,8 +62,7 @@ def run(ctx: AppContext) -> None:
         prompts.pause()
         return
 
-    out_dir = ctx.config.converted_dir if source.is_file() \
-        else ctx.config.converted_dir / source.resolve().name
+    out_dir = ctx.config.converted_dir
     console.print()
     console.print(_("To convert: {n}  ·  skipped: {s}  ·  ignored: {i}").format(
         n=len(plan.jobs), s=len(plan.skipped), i=len(plan.ignored)))

@@ -62,7 +62,7 @@ def test_folder_all_formats_nested_with_cover_and_ignored(tmp_path):
     converted = tmp_path / "Converted"
     res = conv.run_batch(conv.plan(root, converted), lambda e: None)
 
-    expected = {(converted / "X" / rel).with_suffix(".mp3") for rel in sources}
+    expected = {(converted / rel).with_suffix(".mp3") for rel in sources}
     assert set(res.converted) == expected and res.failed == []
     assert sorted(p.name for p in res.ignored) == ["folder.jpg", "leggimi.txt"]
     for mp3 in expected:
@@ -70,10 +70,10 @@ def test_folder_all_formats_nested_with_cover_and_ignored(tmp_path):
     for rel in sources:
         if rel.endswith(".aac"):
             continue  # ADTS grezzo non ha tag da copiare
-        tags = ID3((converted / "X" / rel).with_suffix(".mp3"))
+        tags = ID3((converted / rel).with_suffix(".mp3"))
         assert str(tags["TIT2"]) == Path(rel).stem
         assert str(tags["TPE1"]) == "Artista" and str(tags["TALB"]) == "Album"
-    apics = ID3(converted / "X" / "a.mp3").getall("APIC")
+    apics = ID3(converted / "a.mp3").getall("APIC")
     assert len(apics) == 1 and apics[0].data == cover.read_bytes()
 
     # Criterio: rilanciare salta i file già convertiti e li conta come saltati

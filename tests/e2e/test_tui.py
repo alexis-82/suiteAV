@@ -430,6 +430,27 @@ def test_ctrl_c_while_waiting_returns_to_main_menu(tui, hanging_proxy):
     assert t.p.isalive()
 
 
+def _pointed(text: str) -> list[str]:
+    """Righe con la voce evidenziata, esclusa la domanda ("» What do you want to do?")."""
+    return [line for line in text.splitlines()
+            if "»" in line and "?" not in line and "Esc" not in line]
+
+
+def _read_until_pointed(t: Tui, label: str, timeout: float = 5) -> str:
+    """Legge l'output finché la voce evidenziata è `label`; restituisce il testo letto."""
+    text = ""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        try:
+            text += strip(t.p.read_nonblocking(100_000, timeout=0.5))
+        except pexpect.TIMEOUT:
+            pass
+        pointed = _pointed(text)
+        if pointed and label in pointed[-1]:
+            return text
+    pytest.fail(f"cursore non arrivato su {label!r}: {_pointed(text)[-1:]}")
+
+
 def test_header_updates_without_keypress(tui, hanging_proxy):
     """La testata passa da 'checking…' all'esito senza cambiare schermata,
     e il cursore resta sulla voce evidenziata."""
@@ -437,14 +458,24 @@ def test_header_updates_without_keypress(tui, hanging_proxy):
     hanging_proxy.start()
     screen = t.wait_menu(settle=False)
     assert "checking…" in screen
+    # Un tasto alla volta, aspettando che il cursore si sposti: con uno sleep fisso,
+    # sui runner lenti (macOS) la seconda freccia può andare persa.
     t.p.send(DOWN)
-    time.sleep(0.1)
+    seen = _read_until_pointed(t, "Audio conversion")
     t.p.send(DOWN)  # su "Open downloads folder" (la voce disabilitata viene saltata)
-    # Nessun altro tasto: entro il timeout dei check (3 s) la schermata si ridisegna
-    redrawn = t.wait_menu()  # settle: attende la testata con l'esito
+    seen += _read_until_pointed(t, "Open downloads folder")
+    if "N/A" in seen:
+        # Ridisegno con l'esito arrivato mentre ci si spostava: il cursore è
+        # comunque sopravvissuto, altrimenti la seconda freccia non sarebbe
+        # arrivata su "Open downloads folder".
+        redrawn = seen[seen.rfind("███"):]
+        if not _pointed(redrawn):  # ridisegno ancora a metà
+            redrawn += _read_until_pointed(t, "Open downloads folder")
+    else:
+        # Nessun altro tasto: entro il timeout dei check (3 s) la schermata si ridisegna
+        redrawn = t.wait_menu()  # settle: attende la testata con l'esito
     assert "N/A" in redrawn and "checking…" not in redrawn
-    pointed = [line for line in redrawn.splitlines() if "»" in line and "Esc" not in line]
-    assert pointed and "Open downloads folder" in pointed[-1]
+    assert "Open downloads folder" in _pointed(redrawn)[-1]
     t.p.send(ESC)
     t.p.expect(pexpect.EOF)
 

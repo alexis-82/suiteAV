@@ -91,6 +91,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Storia completa: con il clone shallow git non vede il commit attuale di
+          # stable e rifiuta anche un fast-forward ("fetch first")
+          fetch-depth: 0
       # Senza --force: se stable non è un antenato del tag (tag vecchio o storia
       # riscritta) il push fallisce invece di far tornare indietro gli utenti.
       - name: Avanza stable al tag

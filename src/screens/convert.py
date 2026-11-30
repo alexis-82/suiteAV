@@ -47,6 +47,8 @@ def _summary(result: conv.BatchResult, out_dir: Path) -> None:
 def run(ctx: AppContext) -> None:
     ctx.screen(_("Audio conversion (to MP3)"))
     console.print(_("Input formats: FLAC, M4A/AAC, WAV, OGG, OPUS → MP3 320 kbps."))
+    # I relativi si risolvono sulla cwd di avvio (dal lanciatore desktop è la home)
+    console.print(f"[muted]{_('Use an absolute path (e.g. /home/user/Music/album) or drag the file/folder here.')}[/]")
     console.print()
     if not require_ffmpeg(ctx, _("it is required for the conversion."), for_conversion=True):
         return

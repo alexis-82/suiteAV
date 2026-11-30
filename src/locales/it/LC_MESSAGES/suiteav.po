@@ -121,6 +121,9 @@ msgstr "File vuoto"
 msgid "Errors"
 msgstr "Errori"
 
+msgid "Use an absolute path (e.g. /home/user/Music/album) or drag the file/folder here."
+msgstr "Usa un percorso assoluto (es. /home/utente/Musica/album) o trascina qui il file/la cartella."
+
 msgid "File or folder to convert (Esc = back):"
 msgstr "File o cartella da convertire (Esc = indietro):"
 
